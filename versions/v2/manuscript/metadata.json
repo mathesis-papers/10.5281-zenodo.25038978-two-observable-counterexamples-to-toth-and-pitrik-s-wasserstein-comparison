@@ -1,0 +1,23 @@
+{
+  "id": "toth-pitrik-2026-separable-wasserstein-comparison-refutation",
+  "revision": 2,
+  "problem_ids": [
+    "toth-pitrik-2026-separable-wasserstein-comparison-refutation"
+  ],
+  "topic": "Conjecture 1, Eq. (98), of Tóth and Pitrik, arXiv:2506.14523v6",
+  "title": "Two-observable counterexamples to Tóth and Pitrik's Wasserstein comparison conjecture",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We refute Tóth and Pitrik's Conjecture 1, Eq. (98), Section III.C.1, page 10 of arXiv:2506.14523v6, with commuting full-rank states on C^4 and two real symmetric observables. For 0<x<1 the modified squared separable and unrestricted transport costs are exactly 2x and x. A decomposable positive-partial-transpose certificate and explicit attaining couplings prove these formulas. Adding a third observable preserves a strict comparison over an explicit parameter range, including a family whose common commutant consists of scalar matrices.",
+  "summary": "A one-parameter family of commuting four-dimensional states has exact modified squared separable and unrestricted costs 2x and x. Explicit couplings and positive certificates establish both optima; third-observable perturbations preserve a strict comparison when x>2t^2.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/a272489fd236833b75aed1ec650f8e44466e6ef0/D5/S3/Quantum/Information/SeparableWassersteinComparisonRefutation.lean"
+}

@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl,microtype}
+\hypersetup{pdftitle={Two-observable counterexamples to Tóth and Pitrik's Wasserstein comparison conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Quantum Wasserstein comparison; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\title{Two-observable counterexamples to T\'oth and Pitrik's Wasserstein comparison conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\emergencystretch=2em
+We refute T\'oth and Pitrik's Conjecture~1, Eq.~(98), Section~III.C.1,
+page~10 of arXiv:2506.14523v6, with commuting full-rank states on
+$\mathbb C^4$ and two real symmetric observables.
+For a parameter $0<x<1$, the modified squared separable and unrestricted
+transport costs are exactly $2x$ and $x$.
+A decomposable positive-partial-transpose certificate and explicit attaining
+couplings prove these formulas. Adding a third observable preserves a strict
+comparison over an explicit parameter range, including a family whose common
+commutant consists of scalar matrices.
+\end{abstract}
+
+\section{The comparison and an exactly solvable family}
+T\'oth and Pitrik conjectured that the modified squared separable transport
+cost is bounded above by the modified squared unrestricted cost for arbitrary
+mixed states \cite[Conjecture~1, Eq.~(98)]{TP26}.
+We construct commuting mixed states for which the former is twice the latter.
+The distinction comes from the self-cost subtraction: restricting the
+couplings increases the cross cost and the self-costs by different amounts.
+The family below makes all these amounts explicit.
+
+The unrestricted channel-coupling formulation is due to De Palma and Trevisan
+\cite{DPT21}; the separable formulation is due to T\'oth and Pitrik
+\cite{TP23}. We follow the definitions in \cite[Eqs.~(1), (12), (13), (90)]{TP26}.
+The later comparison of unrestricted GMPC and DPT distances
+\cite[Theorems~1--2]{TPfollow} concerns different feasible sets and does not
+supply an ordering of the two modified quantities considered here.
+
+\subsection{Definitions and construction}
+A density matrix is a positive semidefinite matrix of trace one.
+For Hermitian observables $H_1,\ldots,H_N$, define
+\[
+ C_q=\tfrac12\sum_n(H_n^T\otimes I-I\otimes H_n)^2,
+ \qquad C_s=\tfrac12\sum_n(H_n\otimes I-I\otimes H_n)^2.
+\]
+Here $I$ is the identity of the appropriate dimension, $T$ in a superscript
+denotes transpose, and $\tr_j$ traces out the $j$th tensor factor. Set
+\begin{align*}
+ Q(\alpha,\beta)&=\inf\{\tr(C_q\gamma):\gamma\geq0,\ \tr\gamma=1,
+       \ \tr_1\gamma=\alpha^T,\ \tr_2\gamma=\beta\},\\
+ S(\alpha,\beta)&=\inf\{\tr(C_s\gamma):\gamma\in\Sep,
+       \ \tr_1\gamma=\alpha,\ \tr_2\gamma=\beta\}.
+\end{align*}
+A separable state is a finite convex combination of product density matrices.
+The modified squared costs are
+\begin{align*}
+ \widetilde Q(\rho,\sigma)&=Q(\rho,\sigma)
+       -\tfrac12[Q(\rho,\rho)+Q(\sigma,\sigma)],\\
+ \widetilde S(\rho,\sigma)&=S(\rho,\sigma)
+       -\tfrac12[S(\rho,\rho)+S(\sigma,\sigma)].
+\end{align*}
+Thus $\widetilde Q=\widetilde D_{\mathrm{DPT}}^2$ and
+$\widetilde S=\widetilde D_{\mathrm{DPT,sep}}^2$ in \cite{TP26}.
+All matrices below are expressed in the basis $\ket0,\ket1,\ket2,\ket3$.
+For $0\leq x\leq1$, take
+\begin{equation}\label{eq:states}
+ \rho_x=\tfrac14\operatorname{diag}(1+x,1+x,1-x,1-x),\qquad
+ \sigma_x=\tfrac14\operatorname{diag}(1-x,1-x,1+x,1+x),
+\end{equation}
+and the two real symmetric observables
+\begin{equation}\label{eq:H}
+ H_1=\begin{pmatrix}0&2&0&0\\2&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+ H_2=\operatorname{diag}(1,-1,2,-2).
+\end{equation}
+Both states are mixed throughout $[0,1]$, commute, and have full rank for
+$x<1$. Since $H_1^2+H_2^2=5I$, their common cost operator is
+\begin{equation}\label{eq:C0}
+ C_q=C_s=C_0=5I-H_1\otimes H_1-H_2\otimes H_2.
+\end{equation}
+\begin{theorem}\label{thm:exact}
+For the states \eqref{eq:states} and observables \eqref{eq:H}, and every
+$0\leq x\leq1$,
+\begin{align*}
+ S(\rho_x,\sigma_x)&=1+2x,&
+ S(\rho_x,\rho_x)=S(\sigma_x,\sigma_x)&=1,\\
+ Q(\rho_x,\sigma_x)&=x,&
+ Q(\rho_x,\rho_x)=Q(\sigma_x,\sigma_x)&=0.
+\end{align*}
+Consequently $\widetilde S(\rho_x,\sigma_x)=2x$ and
+$\widetilde Q(\rho_x,\sigma_x)=x$.
+For every $x>0$ this refutes the conjectured comparison.
+\end{theorem}
+At $x=0$ the states coincide and both modified costs vanish. At $x=1$ the
+states have rank two; the same formulas and couplings remain valid.
+
+\section{Proof of Theorem~\ref{thm:exact}}
+\subsection{Lower bounds from block mass and a decomposable certificate}
+Write $\ket{ij}=\ket i\otimes\ket j$, put $P=\pr0+\pr1$, $P^\perp=I-P$,
+and set
+\[
+ E=P\otimes P^\perp+P^\perp\otimes P.
+\]
+For a cross coupling $\gamma$ define
+$u=\tr((P\otimes P^\perp)\gamma)$ and
+$v=\tr((P^\perp\otimes P)\gamma)$.
+Positivity and the marginals give
+\[
+ u,v\geq0,\qquad v-u=\tr(P\rho_x)-\tr(P\sigma_x)=x,
+ \qquad \tr(E\gamma)=u+v\geq x.
+\]
+This holds for both feasible sets because the states are real.
+
+For an unnormalized vector $z$, let $R_z=\ket z\bra z$. Define
+\begin{align*}
+ a&=\ket{00}-\ket{11},& b_0&=\ket{01}-\ket{10},\\
+ b_1&=\ket{03}-\ket{12},& b_2&=\ket{21}-\ket{30},&
+ b_3&=\ket{23}-\ket{32},
+\end{align*}
+and the positive semidefinite matrices
+\begin{align*}
+ A&=3R_a+4R_{b_0}+2R_{b_1}+2R_{b_2}
+          +6\pr{23}+6\pr{32}+R_{b_3},\\
+ B&=R_{b_0}+2R_{b_1}+2R_{b_2}+R_{b_3}.
+\end{align*}
+If $\Gamma$ is transpose in the first factor,
+$(X^\Gamma)_{ij,kl}=X_{kj,il}$, the exact entrywise identity is
+\begin{equation}\label{eq:certificate}
+ \boxed{C_0-I-2E=A+B^\Gamma.}
+\end{equation}
+Separability implies $\gamma^\Gamma\geq0$ \cite{Peres96}: transpose preserves
+positivity in each first-factor density matrix of a product decomposition.
+Thus $\tr(A\gamma),\tr(B^\Gamma\gamma)=\tr(B\gamma^\Gamma)\geq0$.
+Equation~\eqref{eq:certificate} proves
+\[
+ \tr(C_0\gamma)\geq1+2\tr(E\gamma).
+\]
+It gives $S(\rho_x,\sigma_x)\geq1+2x$ and both self-costs at least $1$,
+since $E\geq0$.
+
+For unrestricted couplings use the operator inequality
+$C_0\geq E$. To see this, split each factor into
+$P\mathbb C^4\oplus P^\perp\mathbb C^4$.
+On each resulting four-dimensional block, let $X,Z$ be the Pauli matrices
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and
+$\operatorname{diag}(1,-1)$ in its local two-dimensional basis.
+On the two equal-block sectors, $C_0$ is respectively
+\[
+ 4(I-X\otimes X)+(I-Z\otimes Z),\qquad
+ (I-X\otimes X)+4(I-Z\otimes Z).
+\]
+On either unequal-block sector, $C_0-I=2(I-X\otimes X)+2(I-Z\otimes Z)$.
+Every summand is positive semidefinite because $X\otimes X$ and
+$Z\otimes Z$ are Hermitian involutions. This proves $C_0\geq E$ and hence
+$Q(\rho_x,\sigma_x)\geq x$. All self-costs are nonnegative.
+All feasible sets are nonempty: the corresponding product of marginals is
+feasible. These lower bounds therefore apply to their infima.
+
+\subsection{Attaining separable couplings}
+Use the normalized rank-one states
+\[
+ U_\pm=\tfrac12R_{\ket0\pm\ket1},\qquad
+ V_\pm=\tfrac12R_{\ket2\pm\ket3},\qquad Z_2=\pr2,\quad Z_3=\pr3.
+\]
+Define
+\begin{align*}
+ G_U&=\tfrac12(U_+\otimes U_++U_-\otimes U_-),\\
+ G_Z&=\tfrac12(Z_2\otimes Z_2+Z_3\otimes Z_3),\\
+ G_X&=\tfrac12(V_+\otimes U_++V_-\otimes U_-).
+\end{align*}
+Their first/second marginals are, respectively,
+$(P/2,P/2)$, $(P^\perp/2,P^\perp/2)$ and $(P^\perp/2,P/2)$.
+Here the first marginal is $\tr_2$ and the second is $\tr_1$.
+For product states $R\otimes R'$ one has
+\[
+ \tr(C_0(R\otimes R'))=5-\tr(H_1R)\tr(H_1R')
+                             -\tr(H_2R)\tr(H_2R').
+\]
+The products defining $G_U,G_Z,G_X$ have costs $1,1,3$, respectively:
+the nonzero matching correlations are $4,4,2$.
+Hence the separable coupling
+\begin{equation}\label{eq:gs}
+ \gamma_s(x)=\tfrac{1-x}{2}(G_U+G_Z)+xG_X
+\end{equation}
+has $\tr_1\gamma_s(x)=\rho_x$, $\tr_2\gamma_s(x)=\sigma_x$, and cost $1+2x$.
+The self-couplings
+\[
+ \gamma_\rho(x)=\tfrac{1+x}{2}G_U+\tfrac{1-x}{2}G_Z,\qquad
+ \gamma_\sigma(x)=\tfrac{1-x}{2}G_U+\tfrac{1+x}{2}G_Z
+\]
+have the required equal marginals and cost $1$.
+All coefficients are nonnegative on $[0,1]$ and sum to one.
+Together with the lower bounds these establish all three separable optima.
+
+\subsection{Attaining unrestricted couplings}
+Let
+\[
+ q_0=\ket{00}+\ket{11},\qquad q_1=\ket{20}+\ket{31},\qquad
+ q_2=\ket{22}+\ket{33}.
+\]
+Then
+\begin{equation}\label{eq:gq}
+ \gamma_q(x)=\tfrac{1-x}{4}(R_{q_0}+R_{q_2})+\tfrac{x}{2}R_{q_1}
+\end{equation}
+is positive, has trace $1$, and satisfies
+$\tr_1\gamma_q(x)=\rho_x=\rho_x^T$, $\tr_2\gamma_q(x)=\sigma_x$.
+Indeed, the first partial traces of the three rank-one terms are $P,P,P^\perp$,
+and the second partial traces are $P,P^\perp,P^\perp$.
+Direct multiplication gives
+\[
+ C_0q_0=C_0q_2=0,\qquad \bra{q_1}C_0\ket{q_1}=2,
+\]
+so $\tr(C_0\gamma_q(x))=x$.
+For a zero-cost self-coupling of $\rho_x$, use $R_{r_x}$ with
+\[
+ r_x=\sqrt{\tfrac{1+x}{4}}\,q_0+\sqrt{\tfrac{1-x}{4}}\,q_2.
+\]
+Its norm is one and both marginals equal $\rho_x$; $C_0r_x=0$.
+Interchanging the two coefficients gives a zero-cost self-coupling of
+$\sigma_x$. These constructions also hold at $x=0,1$.
+The unrestricted optima follow, completing the proof.
+
+\section{Consequences and a third observable}
+\begin{corollary}\label{cor:ppt}
+For \eqref{eq:states}--\eqref{eq:H}, replacing separability by positivity of
+the partial transpose leaves the three separable optima in
+Theorem~\ref{thm:exact} unchanged.
+\end{corollary}
+\begin{proof}
+The lower bounds from \eqref{eq:certificate} hold for every positive coupling
+with positive partial transpose; the attaining couplings above are separable.
+\end{proof}
+This gives an exactly solvable instance of the relaxation used in
+\cite[Appendix~C]{TP26}.
+
+Now add $H_3=tT$ for $t\in\mathbb R$, where
+\[
+ T=\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}.
+\]
+The common cost becomes
+\[
+ C_t=C_0+t^2D,\qquad D=I-T\otimes T=\tfrac12(I-T\otimes T)^2\geq0.
+\]
+Subscripts $t$ on $S,Q$ and their modified versions refer to this family.
+\begin{corollary}\label{cor:perturb}
+For $0\leq x\leq1$ and every real $t$,
+\[
+ \widetilde S_t(\rho_x,\sigma_x)\geq2x-t^2,\qquad
+ \widetilde Q_t(\rho_x,\sigma_x)\leq x+t^2.
+\]
+Thus the conjectured comparison fails whenever $x>2t^2$.
+For $t\ne0$, the common commutant of $H_1,H_2,tT$, meaning the matrices
+commuting with all three observables, is $\mathbb C I$.
+In particular, $x=1/2$, $t=1/4$ gives
+$\widetilde S_t\geq15/16>9/16\geq\widetilde Q_t$.
+\end{corollary}
+\begin{proof}
+Since $D\geq0$, the separable cross cost remains at least $1+2x$.
+Each local state in $\gamma_\rho(x),\gamma_\sigma(x)$ is supported in one
+of the two blocks, so its expectation of $T$ is zero. Each product component
+therefore has $D$-cost $1$. Both separable self-costs are at most $1+t^2$.
+Also $\bra{q_j}D\ket{q_j}=2$ for $j=0,1,2$, so the normalized coupling
+\eqref{eq:gq} has $D$-cost $1$ and total cost $x+t^2$.
+Unrestricted self-costs are nonnegative because $C_t\geq0$.
+Subtraction gives the two asserted bounds.
+For the commutant, any matrix commuting with $H_2$ is diagonal because its
+four eigenvalues are distinct. Commutation with $H_1$ makes entries $0,1$
+equal and entries $2,3$ equal; commutation with $T$ makes these two values
+equal. This proves the assertion for $t\ne0$.
+\end{proof}
+
+The source also defines $\widetilde D_{\mathrm{DPT,decomp}}^2$ by minimizing
+the mean pure-state modified squared cost over paired decompositions
+\cite[Eqs.~(81)--(83)]{TP26}. For pure states that cost is
+$\tfrac12\sum_n(\langle H_n\rangle_\psi-\langle H_n\rangle_\phi)^2$.
+\begin{corollary}\label{cor:decomp}
+For every $x\in[0,1]$ and real $t$, the separable-decomposition modified
+squared cost of $\rho_x,\sigma_x$ for $H_1,H_2,tT$ is zero.
+In particular, for the two-observable family it is $0$, whereas
+$\widetilde S(\rho_x,\sigma_x)=2x$.
+\end{corollary}
+\begin{proof}
+Decompose each block identity into the two orthogonal pure states
+$(\ket0\pm i\ket1)/\sqrt2$ or $(\ket2\pm i\ket3)/\sqrt2$.
+All three observable expectations vanish on every component.
+Combining a decomposition of $\rho_x$ with one of $\sigma_x$ using products
+of their weights gives a paired decomposition with zero cost.
+Every pure-state cost is nonnegative, so the infimum is zero.
+\end{proof}
+At $t=0$, this also follows from the $N=2$ equality after Theorem~5
+in \cite{TP26}, since both observable means vanish.
+This gives strictness in the source's Eq.~(92) for $x>0$ at $t=0$, and
+for $x>2t^2$ with a third observable.
+The full orthonormal observable families of \cite[Sec.~III.C.2]{TP26}
+satisfy additional hypotheses; in dimension four they contain fifteen
+observables. Theorem~7 there concerns one pure marginal, whereas both our
+states remain mixed even at $x=1$.
+The qubit tests of Fig.~3 and the saturation questions in Section~V are
+separate from the construction above. For full orthonormal observable families, Miller
+\cite[Theorem~2.2, Corollary~7.1]{Miller} establishes metricity of the two
+separable distances in every finite dimension. This settles their triangle
+question in that setting; it does not compare either with the unrestricted
+modified cost.
+
+\section{Verification scope}
+The declaration \texttt{result} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/a272489fd236833b75aed1ec650f8e44466e6ef0/D5/S3/Quantum/Information/SeparableWassersteinComparisonRefutation.lean}{pinned Lean source}
+proves the negation of \texttt{claim}, the comparison quantified over finite
+dimensions, Hermitian observable families and pairs of density matrices.
+It uses precisely the instance $x=1/2$, $t=1/4$ in
+Corollary~\ref{cor:perturb}, including the decomposable identity and bounds
+$S_t\geq2$, $S_t(\rho_x,\rho_x),S_t(\sigma_x,\sigma_x)\leq17/16$,
+$Q_t\leq9/16$, and nonnegative unrestricted self-costs.
+The exact parameter formulas of Theorem~\ref{thm:exact}, the PPT consequence,
+the parameter and commutant statements of Corollary~\ref{cor:perturb}, and
+Corollary~\ref{cor:decomp} have written proofs above.
+The accompanying \texttt{verify\_note.py} checks the fixed matrices and the
+coefficients of the parameter identities with exact rational arithmetic;
+the proof supplies positivity, parameter ranges and the infimum inferences.
+
+\begin{thebibliography}{9}
+\bibitem{TP26} G.~T\'oth and J.~Pitrik,
+\emph{Quantum Wasserstein distance and its relation to several types of fidelities},
+arXiv:2506.14523v6 (2026).
+\url{https://arxiv.org/abs/2506.14523v6}.
+\bibitem{DPT21} G.~De Palma and D.~Trevisan,
+\emph{Quantum optimal transport with quantum channels},
+Annales Henri Poincar\'e \textbf{22}, 3199--3234 (2021).
+\url{https://doi.org/10.1007/s00023-021-01042-3}.
+\bibitem{TP23} G.~T\'oth and J.~Pitrik,
+\emph{Quantum Wasserstein distance based on an optimization over separable states},
+Quantum \textbf{7}, 1143 (2023).
+\url{https://doi.org/10.22331/q-2023-10-16-1143}.
+\bibitem{Peres96} A.~Peres,
+\emph{Separability criterion for density matrices},
+Physical Review Letters \textbf{77}, 1413--1415 (1996).
+\url{https://doi.org/10.1103/PhysRevLett.77.1413}.
+\bibitem{TPfollow} G.~T\'oth and J.~Pitrik,
+\emph{Relations between different definitions of the quantum Wasserstein distance},
+arXiv:2605.03027v3 (2026).
+\url{https://arxiv.org/abs/2605.03027v3}.
+\bibitem{Miller} T.~Miller,
+\emph{Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost},
+arXiv:2609.03769v2 (2026).
+\url{https://arxiv.org/abs/2609.03769v2}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

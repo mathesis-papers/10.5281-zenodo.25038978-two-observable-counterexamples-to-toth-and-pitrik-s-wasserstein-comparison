@@ -1,0 +1,84 @@
+{
+  "arithmetic": "fractions.Fraction, exact",
+  "cost_identity": true,
+  "decomposable_identity": true,
+  "third_cost_square_identity": true,
+  "self_coupling_marginals": true,
+  "self_coupling_costs": [
+    "17/16",
+    "17/16"
+  ],
+  "quantum_coupling_marginals": true,
+  "quantum_coupling_cost": "9/16",
+  "unnormalized_bell_costs": [
+    "1/8",
+    "17/8",
+    "1/8"
+  ],
+  "local_product_costs": [
+    "17/16",
+    "17/16",
+    "17/16",
+    "17/16"
+  ],
+  "modified_separable_lower": "15/16",
+  "modified_quantum_upper": "9/16",
+  "parameter_coefficient_order": [
+    "1",
+    "x",
+    "t^2",
+    "x*t^2"
+  ],
+  "parameter_cost_coefficients": {
+    "separable_cross": [
+      "1",
+      "2",
+      "1",
+      "0"
+    ],
+    "rho_self": [
+      "1",
+      "0",
+      "1",
+      "0"
+    ],
+    "sigma_self": [
+      "1",
+      "0",
+      "1",
+      "0"
+    ],
+    "quantum_cross": [
+      "0",
+      "1",
+      "1",
+      "0"
+    ]
+  },
+  "parameter_marginal_coefficients": true,
+  "unrestricted_lower_block_coefficients": [
+    [
+      4,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "quantum_self_annihilation": true,
+  "zero_decomposition_expectations": true,
+  "two_observable_exact_modified_costs": {
+    "separable": "2*x",
+    "unrestricted": "x",
+    "domain": "0 <= x <= 1"
+  }
+}
