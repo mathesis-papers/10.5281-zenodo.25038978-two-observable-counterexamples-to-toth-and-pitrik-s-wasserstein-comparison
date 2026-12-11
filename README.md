@@ -5,13 +5,15 @@
 We refute Tóth and Pitrik's Conjecture 1, Eq. (98), Section III.C.1, page 10 of arXiv:2506.14523v6, with commuting full-rank states on C^4 and two real symmetric observables. For 0<x<1 the modified squared separable and unrestricted transport costs are exactly 2x and x. A decomposable positive-partial-transpose certificate and explicit attaining couplings prove these formulas. Adding a third observable preserves a strict comparison over an explicit parameter range, including a family whose common commutant consists of scalar matrices.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25038979](https://doi.org/10.5281/zenodo.25038979)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25038978](https://doi.org/10.5281/zenodo.25038978)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [toth-pitrik-2026-separable-wasserstein-comparison-refutation](https://mathesis-omega-research.apps.chrono-ai.fun/papers/toth-pitrik-2026-separable-wasserstein-comparison-refutation?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Two-observable counterexamples to Tóth and Pitrik's Wasserstein comparison conjecture. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/toth-pitrik-2026-separable-wasserstein-comparison-refutation?version=2
+Haobo Ma, Wenlin Zhang (2026). Two-observable counterexamples to Tóth and Pitrik's Wasserstein comparison conjecture. Mathesis, version 2. https://doi.org/10.5281/zenodo.25038979
 
 ## Statement progress
 
